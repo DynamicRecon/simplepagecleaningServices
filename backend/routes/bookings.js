@@ -16,6 +16,7 @@ router.get('/:id', async (req, res) => {
 
 
 router.post('/', async (req, res) => {
+
     try {
       const booking = new Booking(req.body);
       await booking.save();
