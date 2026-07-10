@@ -1,0 +1,107 @@
+:root {
+  --color-bg: #F4F8F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #16292B;
+  --color-muted: #5C7877;
+  --color-teal: #0E6E6A;
+  --color-teal-dark: #0A5250;
+  --color-line: #DCE8E7;
+  --color-error: #B34242;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.confirmation-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 4rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.confirmation-page__badge {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--color-teal);
+  color: #fff;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-page__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.confirmation-page__subheading {
+  color: var(--color-muted);
+  margin: 0 0 2rem;
+}
+
+.confirmation-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: left;
+  box-shadow: 0 12px 28px -18px rgba(14, 110, 106, 0.35);
+}
+
+.confirmation-card__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.confirmation-card__row:last-child {
+  border-bottom: none;
+}
+
+.confirmation-card__label {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.confirmation-card__value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.confirmation-page__link {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--color-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.confirmation-page__link:hover {
+  text-decoration: underline;
+}
+
+.confirmation-page__link:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.confirmation-status {
+  text-align: center;
+  padding: 4rem 1rem;
+  font-family: var(--font-body);
+  color: var(--color-muted);
+}
+
+.confirmation-status--error {
+  color: var(--color-error);
+}

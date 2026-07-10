@@ -1,0 +1,131 @@
+/* Re-declares the same tokens as JobCarouselPage.css.
+   If you set up a shared index.css with :root tokens,
+   you can delete this block and rely on that instead. */
+:root {
+  --color-bg: #F4F8F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #16292B;
+  --color-muted: #5C7877;
+  --color-teal: #0E6E6A;
+  --color-teal-dark: #0A5250;
+  --color-line: #DCE8E7;
+  --color-error: #B34242;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.booking-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+.booking-page__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin: 0 0 0.5rem;
+}
+
+.booking-page__heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.booking-page__subheading {
+  color: var(--color-muted);
+  margin: 0 0 2rem;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.booking-form__label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.booking-form__input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.booking-form__input:focus-visible {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 3px rgba(14, 110, 106, 0.15);
+}
+
+.booking-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.booking-form__error {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.booking-form__submit {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-teal);
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.booking-form__submit:hover:not(:disabled) {
+  background: var(--color-teal-dark);
+  transform: translateY(-1px);
+}
+
+.booking-form__submit:disabled {
+  background: var(--color-line);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.booking-form__submit:focus-visible {
+  outline: 2px solid var(--color-teal-dark);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .booking-form__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-form__submit {
+    transition: none;
+  }
+}

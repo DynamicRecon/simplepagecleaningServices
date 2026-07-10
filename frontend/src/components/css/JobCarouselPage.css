@@ -1,0 +1,219 @@
+/* ---------------------------------------------
+   Tokens
+   Palette: cool, freshly-cleaned feel — not the
+   default cream/terracotta AI look.
+--------------------------------------------- */
+:root {
+  --color-bg: #F4F8F8;
+  --color-surface: #FFFFFF;
+  --color-ink: #16292B;
+  --color-muted: #5C7877;
+  --color-teal: #0E6E6A;
+  --color-teal-dark: #0A5250;
+  --color-sun: #FFC857;
+  --color-line: #DCE8E7;
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.job-select-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  text-align: center;
+}
+
+.job-select-page__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+  margin: 0 0 0.5rem;
+}
+
+.job-select-page__heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.job-select-page__subheading {
+  color: var(--color-muted);
+  font-size: 1rem;
+  margin: 0 0 2.5rem;
+}
+
+/* ---------------------------------------------
+   Carousel
+--------------------------------------------- */
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.carousel__slide {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 12px 28px -18px rgba(14, 110, 106, 0.35);
+  position: relative;
+}
+
+.carousel__counter {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* Signature touch: image sits in a soft rounded-asymmetric
+   frame, like a droplet — nods to the "clean" subject without
+   leaning on a stock icon. */
+.carousel__image-frame {
+  width: 168px;
+  height: 168px;
+  margin: 0 auto 1.25rem;
+  border-radius: 46% 54% 54% 46% / 50% 45% 55% 50%;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
+
+.carousel__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+}
+
+.carousel__description {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.carousel__arrow {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-teal-dark);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel__arrow:hover {
+  background: var(--color-teal);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.carousel__arrow:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------
+   Dots
+--------------------------------------------- */
+.carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-line);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.carousel__dot--active {
+  background: var(--color-teal);
+  transform: scale(1.3);
+}
+
+.carousel__dot:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------
+   CTA
+--------------------------------------------- */
+.job-select-page__cta {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-teal);
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.job-select-page__cta:hover {
+  background: var(--color-teal-dark);
+  transform: translateY(-1px);
+}
+
+.job-select-page__cta:focus-visible {
+  outline: 2px solid var(--color-teal-dark);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------
+   Status states
+--------------------------------------------- */
+.carousel-status {
+  text-align: center;
+  padding: 4rem 1rem;
+  font-family: var(--font-body);
+  color: var(--color-muted);
+}
+
+.carousel-status--error {
+  color: #B34242;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel__arrow,
+  .carousel__dot,
+  .job-select-page__cta {
+    transition: none;
+  }
+}
